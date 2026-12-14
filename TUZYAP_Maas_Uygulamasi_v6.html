@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e3a8a" />
+  <title>TUZ-YAP A.Ş. 2026 TİS Maaş Hesaplama</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #15803d;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 14px 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+    }
+    header h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    header p {
+      margin: 2px 0 0;
+      font-size: 11px;
+      opacity: 0.88;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 56px;
+      z-index: 25;
+    }
+    .tab-btn {
+      border: none;
+      background: none;
+      padding: 10px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: #f8fafc;
+    }
+    .container {
+      padding: 12px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .field small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stepper button {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .stepper button:active { background: #e2e8f0; }
+    .stepper input {
+      text-align: center;
+      font-weight: 700;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .info-pill {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    .info-pill span { color: var(--muted); }
+    .info-pill strong { color: var(--primary); }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13px;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row.total {
+      font-weight: 700;
+      font-size: 14px;
+      border-top: 2px solid var(--border);
+      border-bottom: none;
+      padding-top: 10px;
+      margin-top: 4px;
+    }
+    .val-pos { color: var(--success); font-weight: 600; }
+    .val-neg { color: var(--danger); font-weight: 600; }
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+      box-shadow: 0 -3px 12px rgba(0,0,0,0.2);
+    }
+    .bottom-bar .net-label {
+      font-size: 11px;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+    .bottom-bar .net-amount {
+      font-size: 20px;
+      font-weight: 800;
+      color: #34d399;
+    }
+    .btn-copy {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-copy:active { background: #1d4ed8; }
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>TUZ-YAP A.Ş. — 2026 TİS Maaş Hesaplama</h1>
+  <p>KamuTech Bordro Uyumlu • 83 Güncel Unvan</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('tab1', this)">1. Temel</button>
+  <button class="tab-btn" onclick="showTab('tab2', this)">2. Mesai/Yol</button>
+  <button class="tab-btn" onclick="showTab('tab3', this)">3. Vergi/Kes.</button>
+  <button class="tab-btn" onclick="showTab('tab4', this)">4. Bordro</button>
+</div>
+
+<div class="container">
+  <!-- TAB 1: TEMEL BİLGİLER -->
+  <div id="tab1" class="section active">
+    <div class="card">
+      <div class="card-title">Unvan ve Dönem Seçimi</div>
+      <div class="field">
+        <label>Unvan Ara (83 Unvan)</label>
+        <input type="text" id="unvanSearch" placeholder="Örn: Büro, Şoför, Zabıta, Mühendis..." oninput="filterUnvan()" />
+      </div>
+      <div class="field">
+        <label>Personel Unvanı Seçimi</label>
+        <select id="unvanSelect" onchange="autoSelectDireksiyon(this.value); calculate()"></select>
+        <div class="info-pill" style="flex-wrap:wrap; gap:6px;">
+          <div><span>Toplam Yevmiye:</span> <strong id="dispTopYev">0,00 ₺</strong></div>
+          <div><span>Ham Yevmiye:</span> <strong id="dispHamYev">0,00 ₺</strong></div>
+          <div id="dispDirBadge" style="width:100%; border-top:1px dashed #93c5fd; padding-top:4px; margin-top:2px; display:none;">
+            <span>Otomatik Direksiyon Primi:</span> <strong id="dispDirText">Yok</strong>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="field">
+          <label>Bordro Ayı</label>
+          <select id="bordroAy" onchange="calculate()">
+            <option value="1">1 - Ocak</option>
+            <option value="2">2 - Şubat</option>
+            <option value="3">3 - Mart (İkramiye)</option>
+            <option value="4">4 - Nisan</option>
+            <option value="5">5 - Mayıs</option>
+            <option value="6">6 - Haziran (İkramiye)</option>
+            <option value="7">7 - Temmuz</option>
+            <option value="8">8 - Ağustos</option>
+            <option value="9">9 - Eylül (İkramiye)</option>
+            <option value="10" selected>10 - Ekim</option>
+            <option value="11">11 - Kasım (Öğrenim)</option>
+            <option value="12">12 - Aralık (İkramiye)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Manuel Yevmiye (Ops.)</label>
+          <input type="number" id="manuelYev" value="0" step="0.01" oninput="calculate()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Çalışma Günleri ve Çocuk Bilgisi</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>SGK / Ücret Günü</label>
+          <div class="stepper">
+            <button type="button" onclick="step('sgkGun', -1)">-</button>
+            <input type="number" id="sgkGun" value="30" oninput="calculate()" />
+            <button type="button" onclick="step('sgkGun', 1)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Fiili Çalışma Günü</label>
+          <div class="stepper">
+            <button type="button" onclick="step('fiiliGun', -1)">-</button>
+            <input type="number" id="fiiliGun" value="26" oninput="calculate()" />
+            <button type="button" onclick="step('fiiliGun', 1)">+</button>
+          </div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <label>Yemek Verilmeyen Fiili Gün (406,02 TL Net/Gün)</label>
+        <div class="stepper">
+          <button type="button" onclick="step('yemekGun', -1)">-</button>
+          <input type="number" id="yemekGun" value="26" oninput="calculate()" />
+          <button type="button" onclick="step('yemekGun', 1)">+</button>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="field">
+          <label>Küçük Çocuk (0-6 Yaş)</label>
+          <div class="stepper">
+            <button type="button" onclick="step('kucukCocuk', -1)">-</button>
+            <input type="number" id="kucukCocuk" value="0" oninput="calculate()" />
+            <button type="button" onclick="step('kucukCocuk', 1)">+</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Büyük Çocuk (6+ Yaş)</label>
+          <div class="stepper">
+            <button type="button" onclick="step('buyukCocuk', -1)">-</button>
+            <input type="number" id="buyukCocuk" value="0" oninput="calculate()" />
+            <button type="button" onclick="step('buyukCocuk', 1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: MESAİ, YOL VE SOSYAL YARDIMLAR -->
+  <div id="tab2" class="section">
+    <div class="card">
+      <div class="card-title">Mesai, Gece ve Tatil Çalışmaları</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Gece Çalışması (Saat)</label>
+          <input type="number" id="geceSaat" value="0" oninput="calculate()" />
+        </div>
+        <div class="field">
+          <label>Fazla Çalışma %60 (Saat)</label>
+          <input type="number" id="fazlaMesai60" value="0" oninput="calculate()" />
+        </div>
+        <div class="field">
+          <label>Fazla Süre %25 (Saat)</label>
+          <input type="number" id="fazlaSure25" value="0" oninput="calculate()" />
+        </div>
+        <div class="field">
+          <label>UBGT Çalışılan Gün</label>
+          <input type="number" id="ubgtGun" value="0" oninput="calculate()" />
+        </div>
+        <div class="field">
+          <label>Hafta Tatili (İzinli Gün)</label>
+          <input type="number" id="htIzinli" value="0" oninput="calculate()" />
+        </div>
+        <div class="field">
+          <label>Hafta Tatili (İzinsiz Gün)</label>
+          <input type="number" id="htIzinsiz" value="0" oninput="calculate()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Yol Yardımı (İBB Mavi Kart) & İkramiye</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Yol Yardımı Durumu (3.628 TL Net)</label>
+          <select id="yolTam" onchange="toggleYolMode(); calculate()">
+            <option value="1" selected>1 - Tam Ay (3.628,00 TL)</option>
+            <option value="2">2 - Kısmi Gün Hesabı</option>
+            <option value="0">0 - Yok</option>
+          </select>
+        </div>
+        <div class="field" id="yolKismiBox">
+          <label>Kısmi Yol Çalışma Günü</label>
+          <input type="number" id="yolKismiGun" value="0" step="0.01" min="0" placeholder="Örn: 15" oninput="calculate()" />
+          <small id="yolFormulNot">Formül: (3.628 / SGK Günü) × Girilen Gün</small>
+        </div>
+        <div class="field">
+          <label>İkramiye Günü (Tam: 15 / Kısmi Gün)</label>
+          <input type="number" id="ikramiyeGun" value="0" step="0.01" min="0" placeholder="Örn: 15 veya 7,5" oninput="calculate()" />
+          <small>Tam ikramiye için 15, kısmi ikramiye için hak edilen gün sayısını yazın</small>
+        </div>
+        <div class="field">
+          <label>Kalan Yıllık İzin (Gün)</label>
+          <input type="number" id="kalanIzin" value="0" oninput="calculate()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Tazminat ve Sosyal Yardımlar</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Direksiyon Primi</label>
+          <select id="direksiyon" onchange="calculate()">
+            <option value="0">0 - Yok</option>
+            <option value="1">1 - Genel (53,31 TL)</option>
+            <option value="2">2 - Binek/Amb. (115,69 TL)</option>
+            <option value="3">3 - Ağır Vasıta (308,50 TL)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Sorumluluk Primi</label>
+          <select id="sorumluluk" onchange="calculate()">
+            <option value="0">0 - Yok</option>
+            <option value="1">1 - 1. Derece (206,69 TL)</option>
+            <option value="2">2 - 2. Derece (129,20 TL)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Silah Tazminatı (Gün)</label>
+          <input type="number" id="silahGun" value="0" oninput="calculate()" />
+        </div>
+        <div class="field">
+          <label>Şehir Dışı Harcırah (Gün)</label>
+          <input type="number" id="harcirahGun" value="0" oninput="calculate()" />
+        </div>
+        <div class="field" style="grid-column: 1 / -1; background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+          <label style="margin-bottom:8px; color:var(--primary);">Öğrenim Yardımı (Her Kademe İçin Çocuk Sayısı)</label>
+          <div class="grid-2">
+            <div>
+              <small style="margin-top:0; margin-bottom:4px; font-weight:600; color:var(--text);">İlkokul (1.613,02 ₺)</small>
+              <div class="stepper">
+                <button type="button" onclick="step('ogrIlkokul', -1)">-</button>
+                <input type="number" id="ogrIlkokul" value="0" min="0" oninput="calculate()" />
+                <button type="button" onclick="step('ogrIlkokul', 1)">+</button>
+              </div>
+            </div>
+            <div>
+              <small style="margin-top:0; margin-bottom:4px; font-weight:600; color:var(--text);">Ortaokul (1.720,06 ₺)</small>
+              <div class="stepper">
+                <button type="button" onclick="step('ogrOrtaokul', -1)">-</button>
+                <input type="number" id="ogrOrtaokul" value="0" min="0" oninput="calculate()" />
+                <button type="button" onclick="step('ogrOrtaokul', 1)">+</button>
+              </div>
+            </div>
+            <div>
+              <small style="margin-top:0; margin-bottom:4px; font-weight:600; color:var(--text);">Lise (1.934,15 ₺)</small>
+              <div class="stepper">
+                <button type="button" onclick="step('ogrLise', -1)">-</button>
+                <input type="number" id="ogrLise" value="0" min="0" oninput="calculate()" />
+                <button type="button" onclick="step('ogrLise', 1)">+</button>
+              </div>
+            </div>
+            <div>
+              <small style="margin-top:0; margin-bottom:4px; font-weight:600; color:var(--text);">Üniversite (2.257,12 ₺)</small>
+              <div class="stepper">
+                <button type="button" onclick="step('ogrUniversite', -1)">-</button>
+                <input type="number" id="ogrUniversite" value="0" min="0" oninput="calculate()" />
+                <button type="button" onclick="step('ogrUniversite', 1)">+</button>
+              </div>
+            </div>
+          </div>
+          <small id="ogrToplamBilgi" style="margin-top:6px; font-weight:600; color:var(--primary);">Toplam Öğrenim Yardımı: 0,00 ₺ (0 Çocuk)</small>
+        </div>
+        <div class="field">
+          <label>Bayram / Gıda Yardımı</label>
+          <select id="bayram" onchange="calculate()">
+            <option value="0">0 - Yok</option>
+            <option value="1">1 - Ramazan (2.665,00 TL)</option>
+            <option value="2">2 - Kurban (3.997,48 TL)</option>
+            <option value="3">3 - Gıda Çeki (3.198,36 TL)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Evlenme Yardımı (1=2.364,16)</label>
+          <input type="number" id="evlenme" value="0" step="0.01" oninput="calculate()" />
+        </div>
+        <div class="field">
+          <label>Diğer Ek Brüt Ödeme (TL)</label>
+          <input type="number" id="ekOdeme" value="0" step="0.01" oninput="calculate()" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: VERGİ VE KESİNTİLER -->
+  <div id="tab3" class="section">
+    <div class="card">
+      <div class="card-title">Gelir Vergisi Matrahı ve İndirimler</div>
+      <div class="field">
+        <label>Önceki Aylardan Devreden Kümülatif GV Matrahı (TL)</label>
+        <input type="number" id="kumulatifGv" value="0" step="0.01" oninput="calculate()" />
+        <small>Ocak ayı için 0 girin; sonraki aylarda önceki bordro kümülatif matrahını yazın.</small>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="field">
+          <label>Engellilik İndirimi</label>
+          <select id="engelliDer" onchange="calculate()">
+            <option value="0">0 - Yok</option>
+            <option value="1">1. Derece (12.000 TL)</option>
+            <option value="2">2. Derece (7.000 TL)</option>
+            <option value="3">3. Derece (3.000 TL)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Özel Sağlık Sigortası (TL)</label>
+          <input type="number" id="ozelSaglik" value="0" step="0.01" oninput="calculate()" />
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Sendika, BES ve Diğer Kesintiler</div>
+      <div class="grid-2">
+        <div class="field">
+          <label>Sendika Aidatı (Ham Yevmiye)</label>
+          <select id="sendikaKes" onchange="calculate()">
+            <option value="1" selected>1 - Evet (Kesilsin)</option>
+            <option value="0">0 - Kesinti Yok</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>BES Kesintisi (%3)</label>
+          <select id="besKes" onchange="calculate()">
+            <option value="0" selected>0 - Hayır</option>
+            <option value="1">1 - Evet (%3 Kesilsin)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px;">
+        <label>İcra / Nafaka / Avans Kesintisi (Netten Düşülecek TL)</label>
+        <input type="number" id="icraKes" value="0" step="0.01" oninput="calculate()" />
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: BORDRO ÖZETİ -->
+  <div id="tab4" class="section">
+    <div class="card">
+      <div class="card-title">Tahakkuk (Brüt Kazançlar)</div>
+      <div id="brutList"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Matrahlar ve Yasal Kesintiler</div>
+      <div id="kesintiList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-bar">
+  <div>
+    <div class="net-label">Net Ödenecek Maaş (<span id="barDilim">%15</span> Dilim)</div>
+    <div class="net-amount" id="barNet">0,00 ₺</div>
+  </div>
+  <button class="btn-copy" onclick="copySummary()">Özeti Kopyala</button>
+</div>
+
+<div class="toast" id="toast">Bordro özeti panoya kopyalandı!</div>
+
+<script>
+const UNVANLAR = [{"n": "Ağır vasıta şoförü", "h": 2442.31, "t": 2527.02}, {"n": "AMBULANS ŞÖFÖRÜ", "h": 2442.31, "t": 2660.06}, {"n": "AŞÇI", "h": 2442.31, "t": 3212.27}, {"n": "AŞÇI/GARSON YARDIMCISI", "h": 2442.31, "t": 2599.27}, {"n": "AŞÇIBAŞI", "h": 2442.31, "t": 3740.62}, {"n": "BAŞ_OPERATÖR", "h": 2442.31, "t": 3023.19}, {"n": "BAŞKAN YARDIMCISI SEKRETERİ", "h": 2442.31, "t": 2781.1}, {"n": "BAŞKANLIK KORUMA/SEKRETERYA", "h": 2442.31, "t": 2999.05}, {"n": "BAŞKANLIK ÖZEL KALEM", "h": 2442.31, "t": 3241.02}, {"n": "BİLİŞİM DESTEK_1", "h": 2563.26, "t": 3180.36}, {"n": "BİLİŞİM DESTEK_2", "h": 2563.26, "t": 3241.02}, {"n": "BİNEK ARAÇ KAMYONET ŞOFÖRÜ", "h": 2442.31, "t": 2514.89}, {"n": "BİRİM SORUMLUSU", "h": 2442.31, "t": 3137.51}, {"n": "BÜRO KONTROL", "h": 2442.31, "t": 2853.62}, {"n": "BÜRO PERSONELİ İLKÖĞRETİM", "h": 2442.31, "t": 2490.62}, {"n": "BÜRO PERSONELİ LİSANS", "h": 2442.31, "t": 2623.8}, {"n": "BÜRO PERSONELİ LİSE", "h": 2442.31, "t": 2514.89}, {"n": "BÜRO PERSONELİ LİSE-Y", "h": 2442.31, "t": 3095.71}, {"n": "BÜRO PERSONELİ ÖN LİSANS", "h": 2442.31, "t": 2599.67}, {"n": "D/D1/E-SINIFI EHLİYETLİ ŞOFÖR", "h": 2442.31, "t": 2623.8}, {"n": "DANIŞMA", "h": 2442.31, "t": 2611.8}, {"n": "DESTEK PERSONEL", "h": 2442.31, "t": 2514.89}, {"n": "DESTEK PERSONELİ ÖN LİSANS", "h": 2442.31, "t": 2599.67}, {"n": "Eğitmen/Antrenör", "h": 2442.31, "t": 2623.8}, {"n": "EKAP İHALE/GELİR TAHAkKUK UZMANI", "h": 2442.31, "t": 2707.39}, {"n": "FORMEN_2", "h": 2442.31, "t": 2890.01}, {"n": "FOTOKOPİ/DEPO/BÜRO SORUMLUSU", "h": 2442.31, "t": 2684.32}, {"n": "GARSON", "h": 2442.31, "t": 3036.24}, {"n": "GRAFİKER", "h": 2442.31, "t": 2623.8}, {"n": "GÜVENLİK AMİRİ", "h": 2442.31, "t": 3241.02}, {"n": "GÜVENLİK PERSONELİ", "h": 2442.31, "t": 2502.89}, {"n": "HUKUK KOORDİNATÖRÜ", "h": 3107.89, "t": 4706.2}, {"n": "İDARİ SORUMLU", "h": 3107.89, "t": 4152.53}, {"n": "İŞÇİ(Çay Servisi,Temizlik,Yardımcı Personel Vs.)", "h": 2442.31, "t": 2490.62}, {"n": "JCB-KATO-TREYLER VB İŞ MAKİNESİ OPERATÖRÜ", "h": 2442.31, "t": 2950.67}, {"n": "KAMERAMAN", "h": 2442.31, "t": 2490.62}, {"n": "KAPTAN", "h": 2442.31, "t": 2950.67}, {"n": "KAPTAN GARSON", "h": 2442.31, "t": 3261.32}, {"n": "MAKAM ŞOFÖRÜ", "h": 2442.31, "t": 3023.19}, {"n": "MANGAL USTASI", "h": 2442.31, "t": 3012.5}, {"n": "MİMAR- MÜHENDİS", "h": 3349.87, "t": 4039.53}, {"n": "OCAKCI", "h": 2442.31, "t": 2514.89}, {"n": "OPERATÖR/TREYLER ŞOFÖRÜ", "h": 2442.31, "t": 2817.5}, {"n": "PSİKOLOG/SOSYOLOG-SOSYAL ÇALIŞMACI", "h": 2563.26, "t": 3023.19}, {"n": "SAĞLIK PERSONELİ", "h": 2442.31, "t": 2926.41}, {"n": "SORUMLU 1", "h": 2442.31, "t": 3095.71}, {"n": "SORUMLU 2", "h": 2442.31, "t": 3023.19}, {"n": "SORUMLU 3", "h": 2442.31, "t": 2890.01}, {"n": "ŞEF GARSON", "h": 2442.31, "t": 3952.25}, {"n": "TEKNİK PERSONEL LİSE Y", "h": 2442.31, "t": 3095.71}, {"n": "TEKNİK PERSONEL-F", "h": 3349.87, "t": 4039.5}, {"n": "TEKNİK SORUMLU", "h": 3107.89, "t": 4337.13}, {"n": "TEKNİKER", "h": 2563.26, "t": 3095.71}, {"n": "TEKNİSYEN", "h": 2442.31, "t": 2805.37}, {"n": "TESİS SORUMLUSU", "h": 2442.31, "t": 2623.8}, {"n": "USTA YARDIMCISI", "h": 2442.31, "t": 2623.8}, {"n": "USTA_1 (Mekanik/Oto Motor&Elektrik/Park-Bahçe Bakım Onarım/sıhhi Tesisat/Tretuvar)", "h": 2442.31, "t": 2744.84}, {"n": "USTA_2 (Elektrik/Elektronik/Ses Sistemi/İklimlendirme/Kanal/Kaynak/Makina Elektrik/Mobilya İmalat/Torna)", "h": 2442.31, "t": 2877.88}, {"n": "VASIFSIZ İŞÇİ (YENİ)", "h": 2442.31, "t": 2490.62}, {"n": "VETERİNER", "h": 3107.89, "t": 3785.58}, {"n": "YÖNETİCİ YARDIMCISI/FORMEN 3", "h": 2442.31, "t": 3023.19}, {"n": "ZABITA KONTROL DENETİM", "h": 2442.31, "t": 2527.02}, {"n": "ARKEOLOG", "h": 2563.26, "t": 3180.49}, {"n": "AVUKAT", "h": 2563.26, "t": 3437.74}, {"n": "BÖLGE SORUMLUSU", "h": 2442.31, "t": 2952.91}, {"n": "BÜRO PERSONELİ LİSANS-F", "h": 2442.31, "t": 2853.62}, {"n": "BÜRO PERSONELİ LİSANS-S", "h": 2442.31, "t": 2623.8}, {"n": "BÜRO PERSONELİ ÖN LİSANS-F", "h": 2442.31, "t": 2781.1}, {"n": "EKİP BAŞI", "h": 2442.31, "t": 2732.71}, {"n": "FİDANLIK SORUMLUSU", "h": 2442.31, "t": 2890.01}, {"n": "KADIN AİLE/HALKLA İLİŞKİLER SORUMLUSU", "h": 2442.31, "t": 3023.19}, {"n": "KANAL İŞÇİSİ", "h": 2442.31, "t": 2527.02}, {"n": "KONTROL AMİRİ", "h": 2442.31, "t": 2684.32}, {"n": "MAAŞ HESAPLAMA KONTROL", "h": 2442.31, "t": 2623.8}, {"n": "ŞOFÖR", "h": 2442.31, "t": 2490.62}, {"n": "TAMİR TADİLAT", "h": 2442.31, "t": 2805.36}, {"n": "TEMİZLİK İŞLERİ ŞANTİYE SORUMLUSU", "h": 2442.31, "t": 2950.67}, {"n": "TEMİZLİK İŞLERİ/T.İ ATÖLYE SORUMLUSU/FORMEN_1", "h": 2442.31, "t": 3095.71}, {"n": "TEMİZLİK/OTOBÜS ŞOFÖRÜ", "h": 2442.31, "t": 2575.41}, {"n": "USTA", "h": 2442.31, "t": 2877.88}, {"n": "USTABAŞI", "h": 2442.31, "t": 3045.21}, {"n": "UZMAN PSİKOLOG", "h": 3107.89, "t": 3785.58}, {"n": "YARDIMCI ZABITA", "h": 2442.31, "t": 2999.06}];
+
+const PARAMS = {
+  cocukYardim: 426.32,
+  yemekNet: 406.02,
+  yakacak: 3857.23,
+  dir1: 53.31, dir2: 115.69, dir3: 308.50,
+  sor1: 206.69, sor2: 129.20,
+  silah: 53.31,
+  geceOran: 0.10,
+  fm60: 0.60,
+  fs25: 0.25,
+  evlenme: 2364.16,
+  ogrenim: [0, 1613.02, 1720.06, 1934.15, 2257.12],
+  bayram: [0, 2665.00, 3997.48, 3198.36],
+  harcirah: 959.42,
+  yolNet: 3628.00,
+  sgkTaban: 33030.00,
+  sgkTavan: 297270.00,
+  yemekIstisna: 300.00,
+  cocukSgkIstisna: 3303.00,
+  engelli: [0, 12000.00, 7000.00, 3000.00],
+  sgkOran: 0.14,
+  issizOran: 0.01,
+  dvOran: 0.00759,
+  cocuk06Gv: 787.76,
+  cocuk6PlusGv: 393.88,
+  besOran: 0.03
+};
+
+const GV_DILIMLER = [
+  { alt: 0, ust: 190000, oran: 0.15, fark: 0.15 },
+  { alt: 190000, ust: 400000, oran: 0.20, fark: 0.05 },
+  { alt: 400000, ust: 1500000, oran: 0.27, fark: 0.07 },
+  { alt: 1500000, ust: 5300000, oran: 0.35, fark: 0.08 },
+  { alt: 5300000, ust: 999999999, oran: 0.40, fark: 0.05 }
+];
+
+const ASGARI_ISTISNA = {
+  1: [4211.33, 250.70], 2: [4211.33, 250.70], 3: [4211.33, 250.70],
+  4: [4211.33, 250.70], 5: [4211.33, 250.70], 6: [4211.33, 250.70],
+  7: [4537.75, 250.70], 8: [5615.10, 250.70], 9: [5615.10, 250.70],
+  10: [5615.10, 250.70], 11: [5615.10, 250.70], 12: [5615.10, 250.70]
+};
+
+function round2(n) {
+  return Math.round((n + Number.EPSILON) * 100) / 100;
+}
+
+function fmt(n) {
+  return n.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ₺';
+}
+
+function initUnvanlar(list) {
+  const sel = document.getElementById('unvanSelect');
+  const prev = sel.value;
+  sel.innerHTML = '';
+  list.forEach((u) => {
+    const opt = document.createElement('option');
+    opt.value = u.n;
+    opt.textContent = u.n;
+    if (u.n === prev || (!prev && u.n === 'BÜRO PERSONELİ LİSANS')) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+function filterUnvan() {
+  const q = document.getElementById('unvanSearch').value.toLocaleLowerCase('tr-TR').trim();
+  const filtered = q ? UNVANLAR.filter(u => u.n.toLocaleLowerCase('tr-TR').includes(q)) : UNVANLAR;
+  initUnvanlar(filtered.length ? filtered : UNVANLAR);
+  autoSelectDireksiyon(document.getElementById("unvanSelect").value);
+  calculate();
+}
+
+function step(id, delta) {
+  const el = document.getElementById(id);
+  const val = Math.max(0, (parseFloat(el.value) || 0) + delta);
+  el.value = val;
+  calculate();
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function calcTarife(matrah) {
+  let toplam = 0;
+  for (const d of GV_DILIMLER) {
+    if (matrah > d.alt) {
+      toplam += (matrah - d.alt) * d.fark;
+    }
+  }
+  return toplam;
+}
+
+let lastReportText = '';
+
+function toggleYolMode() {
+  const mode = parseInt(document.getElementById('yolTam').value) || 0;
+  const inp = document.getElementById('yolKismiGun');
+  if (mode === 0 || mode === 1) {
+    inp.value = 0;
+  } else if (mode === 2 && (parseFloat(inp.value) || 0) === 0) {
+    inp.focus();
+  }
+}
+
+function calculate() {
+  const secilenAd = document.getElementById('unvanSelect').value;
+  const uObj = UNVANLAR.find(u => u.n === secilenAd) || UNVANLAR[0];
+  const manYev = parseFloat(document.getElementById('manuelYev').value) || 0;
+  const topYev = manYev > 0 ? manYev : uObj.t;
+  const hamYev = uObj.h;
+
+  document.getElementById('dispTopYev').textContent = fmt(topYev);
+  document.getElementById('dispHamYev').textContent = fmt(hamYev);
+
+  const ay = parseInt(document.getElementById('bordroAy').value) || 10;
+  const sgkGun = parseFloat(document.getElementById('sgkGun').value) || 0;
+  const fiiliGun = parseFloat(document.getElementById('fiiliGun').value) || 0;
+  const yemekGun = parseFloat(document.getElementById('yemekGun').value) || 0;
+  const kucukCocuk = parseFloat(document.getElementById('kucukCocuk').value) || 0;
+  const buyukCocuk = parseFloat(document.getElementById('buyukCocuk').value) || 0;
+
+  const geceSaat = parseFloat(document.getElementById('geceSaat').value) || 0;
+  const fm60Saat = parseFloat(document.getElementById('fazlaMesai60').value) || 0;
+  const fs25Saat = parseFloat(document.getElementById('fazlaSure25').value) || 0;
+  const ubgtGun = parseFloat(document.getElementById('ubgtGun').value) || 0;
+  const htIzinli = parseFloat(document.getElementById('htIzinli').value) || 0;
+  const htIzinsiz = parseFloat(document.getElementById('htIzinsiz').value) || 0;
+
+  const yolTam = parseInt(document.getElementById('yolTam').value) || 0;
+  const yolKismiGun = parseFloat(document.getElementById('yolKismiGun').value) || 0;
+  const ikramiyeGun = parseFloat(document.getElementById('ikramiyeGun').value) || 0;
+  const kalanIzin = parseFloat(document.getElementById('kalanIzin').value) || 0;
+
+  const dirKod = parseInt(document.getElementById('direksiyon').value) || 0;
+  const sorKod = parseInt(document.getElementById('sorumluluk').value) || 0;
+  const silahGun = parseFloat(document.getElementById('silahGun').value) || 0;
+  const harcirahGun = parseFloat(document.getElementById('harcirahGun').value) || 0;
+  const ogrIlk = parseFloat(document.getElementById('ogrIlkokul').value) || 0;
+  const ogrOrt = parseFloat(document.getElementById('ogrOrtaokul').value) || 0;
+  const ogrLis = parseFloat(document.getElementById('ogrLise').value) || 0;
+  const ogrUni = parseFloat(document.getElementById('ogrUniversite').value) || 0;
+  const ogrenimTopCocuk = ogrIlk + ogrOrt + ogrLis + ogrUni;
+  const ogrenimTut = round2(
+    ogrIlk * PARAMS.ogrenim[1] +
+    ogrOrt * PARAMS.ogrenim[2] +
+    ogrLis * PARAMS.ogrenim[3] +
+    ogrUni * PARAMS.ogrenim[4]
+  );
+  const ogrBilgiEl = document.getElementById('ogrToplamBilgi');
+  if (ogrBilgiEl) {
+    ogrBilgiEl.textContent = `Toplam Öğrenim Yardımı: ${fmt(ogrenimTut)} (${ogrenimTopCocuk} Çocuk)`;
+  }
+
+  const bayKod = parseInt(document.getElementById('bayram').value) || 0;
+  const evlenmeVal = parseFloat(document.getElementById('evlenme').value) || 0;
+  const ekOdeme = parseFloat(document.getElementById('ekOdeme').value) || 0;
+
+  const kumulatifGv = parseFloat(document.getElementById('kumulatifGv').value) || 0;
+  const engelliDer = parseInt(document.getElementById('engelliDer').value) || 0;
+  const ozelSaglik = parseFloat(document.getElementById('ozelSaglik').value) || 0;
+  const sendikaKes = parseInt(document.getElementById('sendikaKes').value) || 0;
+  const besKes = parseInt(document.getElementById('besKes').value) || 0;
+  const icraKes = parseFloat(document.getElementById('icraKes').value) || 0;
+
+  // Sabit ve Mesai Kalemleri
+  const aylikBrut = round2(topYev * sgkGun);
+  const cocukTop = round2((buyukCocuk + kucukCocuk) * PARAMS.cocukYardim);
+  const yakacak = sgkGun > 0 ? PARAMS.yakacak : 0;
+  const dirRates = [0, PARAMS.dir1, PARAMS.dir2, PARAMS.dir3];
+  const dirLabels = ['Yok', '1. Derece Genel (53,31 ₺/Gün)', '2. Derece Binek/Amb./Makam (115,69 ₺/Gün)', '3. Derece Ağır Vasıta/Op. (308,50 ₺/Gün)'];
+  const dirPrim = round2(fiiliGun * dirRates[dirKod]);
+  const dirBadge = document.getElementById('dispDirBadge');
+  const dirText = document.getElementById('dispDirText');
+  if (dirBadge && dirText) {
+    if (dirKod > 0) {
+      dirBadge.style.display = 'block';
+      dirText.textContent = dirLabels[dirKod];
+    } else {
+      dirBadge.style.display = 'none';
+    }
+  }
+  const sorPrim = round2(fiiliGun * [0, PARAMS.sor1, PARAMS.sor2][sorKod]);
+  const silahTaz = round2(silahGun * PARAMS.silah);
+  const geceZam = round2((topYev / 7.5) * geceSaat * PARAMS.geceOran);
+  const mesaiTut = round2((topYev / 7.5) * (fs25Saat * PARAMS.fs25 + fm60Saat * PARAMS.fm60));
+  const tatilTut = round2(topYev * (htIzinli * 1 + htIzinsiz * 2 + ubgtGun * 2));
+  const izinTut = round2(topYev * kalanIzin);
+  const ikramiyeTut = round2(topYev * ikramiyeGun);
+  const harcirahTut = round2(harcirahGun * PARAMS.harcirah);
+  const evlenmeTut = evlenmeVal === 1 ? PARAMS.evlenme : evlenmeVal;
+  const sosyalEk = round2(ogrenimTut + PARAMS.bayram[bayKod] + evlenmeTut + ekOdeme);
+
+  // İstisnalar ve Dilim Tespiti (Excel B91 mantığı)
+  const kucukCocukGvIst = round2(Math.min(kucukCocuk * PARAMS.cocukYardim, kucukCocuk * PARAMS.cocuk06Gv));
+  const buyukCocukGvIst = round2(Math.min(buyukCocuk * PARAMS.cocukYardim, buyukCocuk * PARAMS.cocuk6PlusGv));
+  const engelliInd = PARAMS.engelli[engelliDer];
+  const sendikaTut = sendikaKes === 1 ? hamYev : 0;
+
+  const haricBrut = aylikBrut + cocukTop + yakacak + dirPrim + sorPrim + silahTaz + geceZam + mesaiTut + tatilTut + izinTut + ikramiyeTut + sosyalEk;
+  const cocukSgkIst = Math.min(cocukTop, Math.min(buyukCocuk + kucukCocuk, 2) * PARAMS.cocukYardim, PARAMS.cocukSgkIst);
+  const tabanMin = sgkGun > 0 ? PARAMS.sgkTaban * (sgkGun / 30) : 0;
+  const onSpek = Math.min(PARAMS.sgkTavan, Math.max(tabanMin, haricBrut - cocukSgkIst));
+  const onGvMatrah = kumulatifGv + Math.max(0, haricBrut - onSpek * (PARAMS.sgkOran + PARAMS.issizOran) - kucukCocukGvIst - buyukCocukGvIst - sendikaTut - engelliInd - Math.min(ozelSaglik, haricBrut * 0.15));
+
+  let dilimOran = 0.15;
+  for (const d of GV_DILIMLER) {
+    if (onGvMatrah >= d.alt) dilimOran = d.oran;
+  }
+
+  // Netten Brüte Yemek ve Yol
+  const carpan = (1 - PARAMS.sgkOran - PARAMS.issizOran) * (1 - dilimOran) - PARAMS.dvOran;
+  const gunlukBrutYemek = PARAMS.yemekNet <= PARAMS.yemekIstisna ? PARAMS.yemekNet : round2(PARAMS.yemekIstisna + (PARAMS.yemekNet - PARAMS.yemekIstisna) / carpan);
+  const yemekBrut = round2(yemekGun * gunlukBrutYemek);
+
+  let yolBrut = 0;
+  let yolNetHesaplanan = 0;
+  if ((yolTam === 2 || yolKismiGun > 0) && yolKismiGun > 0 && sgkGun > 0) {
+    yolNetHesaplanan = round2((PARAMS.yolNet / sgkGun) * yolKismiGun);
+    yolBrut = round2(yolNetHesaplanan / carpan);
+  } else if (yolTam === 1) {
+    yolNetHesaplanan = PARAMS.yolNet;
+    yolBrut = round2(PARAMS.yolNet / carpan);
+  }
+  const yolNotEl = document.getElementById('yolFormulNot');
+  if (yolNotEl) {
+    if ((yolTam === 2 || yolKismiGun > 0) && yolKismiGun > 0 && sgkGun > 0) {
+      yolNotEl.textContent = `(3.628 / ${sgkGun}) × ${yolKismiGun} = ${fmt(yolNetHesaplanan)} Net`;
+    } else {
+      yolNotEl.textContent = `Formül: (3.628 / ${sgkGun || 30}) × Girilen Gün`;
+    }
+  }
+
+  const toplamBrut = round2(aylikBrut + cocukTop + yemekBrut + yolBrut + yakacak + dirPrim + sorPrim + silahTaz + geceZam + mesaiTut + tatilTut + izinTut + ikramiyeTut + harcirahTut + sosyalEk);
+
+  // SPEK ve Kesintiler
+  const yemekSgkIst = Math.min(yemekBrut, yemekGun * PARAMS.yemekIstisna);
+  const spek = round2(Math.min(PARAMS.sgkTavan, Math.max(tabanMin, toplamBrut - yemekSgkIst - cocukSgkIst - harcirahTut)));
+  const sgkIsci = round2(spek * PARAMS.sgkOran);
+  const issizIsci = round2(spek * PARAMS.issizOran);
+  const ozelSaglikInd = round2(Math.min(ozelSaglik, toplamBrut * 0.15));
+
+  const gvMatrah = round2(Math.max(0, toplamBrut - sgkIsci - issizIsci - yemekSgkIst - kucukCocukGvIst - buyukCocukGvIst - sendikaTut - harcirahTut - engelliInd - ozelSaglikInd));
+  const yeniKumulatif = round2(kumulatifGv + gvMatrah);
+  const hesaplananGv = round2(Math.max(0, calcTarife(yeniKumulatif) - calcTarife(kumulatifGv)));
+  const [asgGvIst, asgDvIst] = ASGARI_ISTISNA[ay];
+  const odenecekGv = round2(Math.max(0, hesaplananGv - asgGvIst));
+  const odenecekDv = round2(Math.max(0, (toplamBrut - yemekSgkIst - harcirahTut) * PARAMS.dvOran - asgDvIst));
+  const besTut = besKes === 1 ? round2(spek * PARAMS.besOran) : 0;
+
+  const toplamKesinti = round2(sgkIsci + issizIsci + odenecekGv + odenecekDv + sendikaTut + besTut + icraKes);
+  const netMaas = round2(toplamBrut - toplamKesinti);
+
+  document.getElementById('barDilim').textContent = '%' + Math.round(dilimOran * 100);
+  document.getElementById('barNet').textContent = fmt(netMaas);
+
+  // Ayrıntılı Tatil ve Mesai Kalemleri (Tek tek görünür olması için)
+  const htIzinliTut = round2(topYev * htIzinli * 1);
+  const htIzinsizTut = round2(topYev * htIzinsiz * 2);
+  const ubgtTut = round2(topYev * ubgtGun * 2);
+  const fs25Tut = round2((topYev / 7.5) * fs25Saat * PARAMS.fs25);
+  const fm60Tut = round2((topYev / 7.5) * fm60Saat * PARAMS.fm60);
+
+  // Bordro Tablosu Güncelleme (Her kalem ayrı satırda)
+  const brutItems = [
+    ['Aylık Brüt Ücret (' + sgkGun + ' Gün)', aylikBrut],
+    ['Yakacak Yardımı', yakacak],
+    ['Yemek Yardımı Brüt (' + yemekGun + ' Gün)', yemekBrut],
+    [(yolKismiGun > 0 || yolTam === 2 ? `Yol Yardımı Brüt (Kısmi: ${yolKismiGun}/${sgkGun} Gün = ${fmt(yolNetHesaplanan)} Net)` : 'Yol Yardımı Brüt (İBB Mavi Kart Tam)'), yolBrut],
+    ['Çocuk Yardımı (' + (buyukCocuk + kucukCocuk) + ' Çocuk)', cocukTop],
+    ['UBGT İlave Çalışma (' + ubgtGun + ' Gün × +2 Yev.)', ubgtTut],
+    ['Hafta Tatili İzinli (' + htIzinli + ' Gün × +1 Yev.)', htIzinliTut],
+    ['Hafta Tatili İzinsiz (' + htIzinsiz + ' Gün × +2 Yev.)', htIzinsizTut],
+    ['Gece Çalışma Zammı (' + geceSaat + ' Saat)', geceZam],
+    ['Fazla Sürelerle Çalışma %25 (' + fs25Saat + ' Saat)', fs25Tut],
+    ['Fazla Çalışma %60 (' + fm60Saat + ' Saat)', fm60Tut],
+    ['Direksiyon Primi (' + fiiliGun + ' Gün)', dirPrim],
+    ['Sorumluluk Primi (' + fiiliGun + ' Gün)', sorPrim],
+    ['Silah Tazminatı (' + silahGun + ' Gün)', silahTaz],
+    ['İkramiye (' + ikramiyeGun + ' Gün)', ikramiyeTut],
+    ['Kalan Yıllık İzin (' + kalanIzin + ' Gün)', izinTut],
+    ['Şehir Dışı Harcırah (' + harcirahGun + ' Gün)', harcirahTut],
+    ['Öğrenim Yardımı (' + ogrenimTopCocuk + ' Çocuk)', ogrenimTut],
+    ['Bayram / Evlenme / Ek Ödeme', round2(PARAMS.bayram[bayKod] + evlenmeTut + ekOdeme)]
+  ];
+
+  document.getElementById('brutList').innerHTML = brutItems
+    .filter(i => i[1] > 0)
+    .map(i => `<div class="summary-row"><span>${i[0]}</span><span class="val-pos">${fmt(i[1])}</span></div>`)
+    .join('') + `<div class="summary-row total"><span>TOPLAM BRÜT TAHAKKUK</span><span class="val-pos">${fmt(toplamBrut)}</span></div>`;
+
+  const kesItems = [
+    ['SGK Matrahı (SPEK)', spek, ''],
+    ['Aylık Gelir Vergisi Matrahı', gvMatrah, ''],
+    ['SGK İşçi Primi (%14)', sgkIsci, 'val-neg'],
+    ['İşsizlik Sigortası (%1)', issizIsci, 'val-neg'],
+    ['Ödenecek Net Gelir Vergisi', odenecekGv, 'val-neg'],
+    ['Ödenecek Net Damga Vergisi', odenecekDv, 'val-neg'],
+    ['Sendika Aidatı (Ham Yevmiye)', sendikaTut, 'val-neg'],
+    ['BES Kesintisi (%3)', besTut, 'val-neg'],
+    ['İcra / Nafaka / Avans', icraKes, 'val-neg']
+  ];
+
+  document.getElementById('kesintiList').innerHTML = kesItems
+    .filter(i => i[1] > 0 || i[2] === '')
+    .map(i => `<div class="summary-row"><span>${i[0]}</span><span class="${i[2]}">${fmt(i[1])}</span></div>`)
+    .join('') + `<div class="summary-row total"><span>TOPLAM KESİNTİ</span><span class="val-neg">${fmt(toplamKesinti)}</span></div>`
+    + `<div class="summary-row total" style="color:var(--primary)"><span>NET ELE GEÇEN MAAŞ</span><span class="val-pos">${fmt(netMaas)}</span></div>`;
+
+  lastReportText = `TUZ-YAP A.Ş. 2026 TİS BORDRO ÖZETİ\n` +
+    `Unvan: ${secilenAd}\n` +
+    `Toplam Yevmiye: ${fmt(topYev)} | SGK Günü: ${sgkGun}\n` +
+    `Toplam Brüt: ${fmt(toplamBrut)}\n` +
+    `Toplam Kesinti: ${fmt(toplamKesinti)}\n` +
+    `NET ÖDENECEK: ${fmt(netMaas)}`;
+}
+
+function copySummary() {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(lastReportText);
+  }
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+
+function autoSelectDireksiyon(unvanAdi) {
+  const u = (unvanAdi || '').toLocaleUpperCase('tr-TR');
+  const dirSel = document.getElementById('direksiyon');
+  if (!dirSel) return;
+
+  let code = '0';
+  if (
+    u.includes('AĞIR VASITA') ||
+    u.includes('İŞ MAKİNESİ') ||
+    u.includes('TREYLER') ||
+    u.includes('BAŞ_OPERATÖR') ||
+    u.includes('D/D1/E') ||
+    u.includes('OTOBÜS')
+  ) {
+    code = '3'; // 308,50 TL (TİS Md.33/1-c)
+  } else if (
+    u.includes('BİNEK') ||
+    u.includes('AMBULANS') ||
+    u.includes('MAKAM ŞOFÖRÜ')
+  ) {
+    code = '2'; // 115,69 TL (TİS Md.33/1-b)
+  } else if (
+    u.includes('ŞOFÖR') ||
+    u.includes('ŞÖFÖR') ||
+    u.includes('OPERATÖR')
+  ) {
+    code = '1'; // 53,31 TL (TİS Md.33/1-a)
+  }
+  dirSel.value = code;
+}
+
+initUnvanlar(UNVANLAR);
+autoSelectDireksiyon(document.getElementById("unvanSelect").value);
+calculate();
+</script>
+</body>
+</html>
