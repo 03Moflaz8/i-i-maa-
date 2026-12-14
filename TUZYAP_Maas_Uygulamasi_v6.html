@@ -771,7 +771,7 @@ function calculate() {
   const sendikaTut = sendikaKes === 1 ? hamYev : 0;
 
   const haricBrut = aylikBrut + cocukTop + yakacak + dirPrim + sorPrim + silahTaz + geceZam + mesaiTut + tatilTut + izinTut + ikramiyeTut + sosyalEk;
-  const cocukSgkIst = Math.min(cocukTop, Math.min(buyukCocuk + kucukCocuk, 2) * PARAMS.cocukYardim, PARAMS.cocukSgkIst);
+  const cocukSgkIst = Math.min(cocukTop, Math.min(buyukCocuk + kucukCocuk, 2) * PARAMS.cocukYardim, PARAMS.cocukSgkIstisna);
   const tabanMin = sgkGun > 0 ? PARAMS.sgkTaban * (sgkGun / 30) : 0;
   const onSpek = Math.min(PARAMS.sgkTavan, Math.max(tabanMin, haricBrut - cocukSgkIst));
   const onGvMatrah = kumulatifGv + Math.max(0, haricBrut - onSpek * (PARAMS.sgkOran + PARAMS.issizOran) - kucukCocukGvIst - buyukCocukGvIst - sendikaTut - engelliInd - Math.min(ozelSaglik, haricBrut * 0.15));
