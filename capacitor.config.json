@@ -1,0 +1,6 @@
+{
+  "appId": "com.tuzyap.maas",
+  "appName": "TUZ-YAP Maaş",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}
